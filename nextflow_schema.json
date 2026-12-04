@@ -17,11 +17,30 @@
                     "format": "file-path",
                     "exists": true,
                     "schema": "assets/schema_input.json",
-                    "mimetype": "text/csv",
-                    "pattern": "^\\S+\\.csv$",
-                    "description": "Path to comma-separated file containing information about the samples in the experiment.",
-                    "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
+                    "description": "Path to CSV or TSV file containing sample metadata.",
+                    "help_text": "Provide a CSV or TSV metadata file containing columns for the FASTA name prefix (default: Lab Accession) and BioSample accession (default: BioSample Accession).",
                     "fa_icon": "fas fa-file-csv"
+                },
+                "fasta_dir": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "schema": "assets/schema_input.json",
+                    "description": "Path to directory containing FASTA files.",
+                    "help_text": "Provide a directory containing FASTA files.",
+                    "fa_icon": "fas fa-file-csv"
+                },
+                "name_column": {
+                    "type": "string",
+                    "default": "Lab Accession",
+                    "description": "Column name matching the compressed FASTA filename (<name>.fasta.gz without .fasta.gz).",
+                    "fa_icon": "fas fa-tag"
+                },
+                "biosample_column": {
+                    "type": "string",
+                    "default": "BioSample Accession",
+                    "description": "Column name containing BioSample accessions for Pathogen Detection matching.",
+                    "fa_icon": "fas fa-vial"
                 },
                 "outdir": {
                     "type": "string",
@@ -35,6 +54,72 @@
                     "fa_icon": "fas fa-envelope",
                     "help_text": "Set this parameter to your e-mail address to get a summary e-mail with details of the run sent to you when the workflow exits. If set in your user config file (`~/.nextflow/config`) then you don't need to specify this on the command line for every run.",
                     "pattern": "^([a-zA-Z0-9_\\-\\.]+)@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]{2,5})$"
+                }
+            }
+        },
+        "pathogen_detection_options": {
+            "title": "Pathogen Detection options",
+            "type": "object",
+            "fa_icon": "fas fa-virus",
+            "description": "Query and filter NCBI Pathogen Detection metadata, AMR genes, and organisms.",
+            "properties": {
+                "bioproject": {
+                    "type": "string",
+                    "default": "PRJNA812595,PRJNA288601",
+                    "description": "Comma-separated list of BioProject accessions to query Pathogen Detection for.",
+                    "fa_icon": "fas fa-database"
+                },
+                "filter_amr": {
+                    "type": "string",
+                    "default": "bla",
+                    "description": "Substring used to filter AMR genes.",
+                    "fa_icon": "fas fa-shield-virus"
+                },
+                "filter_organisms": {
+                    "type": "string",
+                    "description": "Substring or organism group filter for Pathogen Detection results (none by default).",
+                    "fa_icon": "fas fa-bacterium"
+                }
+            }
+        },
+        "cluster_and_date_options": {
+            "title": "Cluster size and date filtering",
+            "type": "object",
+            "fa_icon": "fas fa-project-diagram",
+            "description": "Control cluster size bounds, recency-biased subsampling, and collection date windows.",
+            "properties": {
+                "min_size": {
+                    "type": "integer",
+                    "default": 2,
+                    "minimum": 1,
+                    "description": "Minimum number of isolates required in a cluster.",
+                    "fa_icon": "fas fa-sort-numeric-down"
+                },
+                "max_size": {
+                    "type": "integer",
+                    "default": 0,
+                    "minimum": 0,
+                    "description": "Maximum cluster size (0 means unlimited). Larger clusters prioritize recent samples first, then subsample earlier ones.",
+                    "fa_icon": "fas fa-sort-numeric-up"
+                },
+                "min_date": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "Minimum collection date in YYYY-MM-DD format.",
+                    "fa_icon": "fas fa-calendar-minus"
+                },
+                "max_date": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "Maximum collection date in YYYY-MM-DD format.",
+                    "fa_icon": "fas fa-calendar-plus"
+                },
+                "recent_months": {
+                    "type": "integer",
+                    "default": 3,
+                    "minimum": 0,
+                    "description": "Number of months prior to max_date considered recent when prioritizing samples.",
+                    "fa_icon": "fas fa-clock"
                 }
             }
         },
@@ -166,6 +251,12 @@
     "allOf": [
         {
             "$ref": "#/$defs/input_output_options"
+        },
+        {
+            "$ref": "#/$defs/pathogen_detection_options"
+        },
+        {
+            "$ref": "#/$defs/cluster_and_date_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

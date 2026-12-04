@@ -16,7 +16,8 @@ include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_hood
 workflow HOODOOS {
 
     take:
-    ch_samplesheet // channel: samplesheet read in from --input
+    ch_samples // channel: samplesheet read in from --input
+    ch_fastas  // channel: directory designated by --fasta_dir where fasta files are located
     outdir
 
     main:

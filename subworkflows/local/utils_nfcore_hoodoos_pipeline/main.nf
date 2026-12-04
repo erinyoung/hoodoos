@@ -25,13 +25,14 @@ include { UTILS_NEXTFLOW_PIPELINE   } from '../../nf-core/utils_nextflow_pipelin
 
 workflow PIPELINE_INITIALISATION {
 
-    take:
+take:
     version           // boolean: Display version and exit
     validate_params   // boolean: Boolean whether to validate parameters against the schema at runtime
     monochrome_logs   // boolean: Do not use coloured log outputs
     nextflow_cli_args //   array: List of positional nextflow CLI args
     outdir            //  string: The output directory where the results will be saved
     input             //  string: Path to input samplesheet
+    fasta_dir         //  string: Path to directory containing fasta files
     help              // boolean: Display help message and exit
     help_full         // boolean: Show the full help message
     show_hidden       // boolean: Show hidden parameters in the help message
@@ -83,31 +84,22 @@ workflow PIPELINE_INITIALISATION {
     )
 
     //
-    // Create channel from input file provided through params.input
+    // Instead of creating channel from input file provided through params.input
+    // this checks that the input file and fasta director exists.
     //
 
-    channel
-        .fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
-        .map {
-            meta, fastq_1, fastq_2 ->
-                if (!fastq_2) {
-                    return [ meta.id, meta + [ single_end:true ], [ fastq_1 ] ]
-                } else {
-                    return [ meta.id, meta + [ single_end:false ], [ fastq_1, fastq_2 ] ]
-                }
-        }
-        .groupTuple()
-        .map { samplesheet ->
-            validateInputSamplesheet(samplesheet)
-        }
-        .map {
-            meta, fastqs ->
-                return [ meta, fastqs.flatten() ]
-        }
-        .set { ch_samplesheet }
+    ch_samples = input
+        ? channel.fromPath(input, checkIfExists: true)
+        : channel.empty()
+
+    ch_fasta_dir = fasta_dir
+        ? channel.fromPath(fasta_dir, checkIfExists: true)
+        : channel.empty()
+
 
     emit:
-    samplesheet = ch_samplesheet
+    input_samplesheet = ch_samples
+    fasta_directory   = ch_fasta_dir
     versions    = ch_versions
 }
 

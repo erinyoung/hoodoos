@@ -14,60 +14,116 @@
 
 ## Introduction
 
-**erinyoung/hoodoos** is a bioinformatics pipeline that ...
+**erinyoung/hoodoos** is a bioinformatics pipeline that complements [NCBI Pathogen Detection](https://www.ncbi.nlm.nih.gov/pathogens/) clusters with local phylogenetics, SNP matrices, and dashboard-ready antimicrobial resistance (AMR) tables for local public health surveillance and epidemiological investigation.
 
-<!-- TODO nf-core:
-   Complete this sentence with a 2-3 sentence summary of what types of data the pipeline ingests, a brief overview of the
-   major pipeline sections and the types of output it produces. You're giving an overview to someone new
-   to nf-core here, in 15-20 seconds. For an example, see https://github.com/nf-core/rnaseq/blob/master/README.md#introduction
--->
+### Why Use `hoodoos`?
 
-<!-- TODO nf-core: Include a figure that guides the user through the major workflow steps. Many nf-core
-     workflows use the "tube map" design for that. See https://nf-co.re/docs/community/brand/workflow-schematics#examples for examples.   -->
-<!-- TODO nf-core: Fill in short bullet-pointed list of the default steps in the pipeline -->
+Standard sequence typing often leaves gaps when investigating potential transmission:
+* Clusters can span multiple MLST types, so grouping strictly by sequence type can miss related cases.
+* Some pathogens have low MLST diversity (for example, *Acinetobacter baumannii* is predominantly MLST type 2), making MLST too coarse to separate distinct transmission events.
+
+Because jurisdiction isolates are already submitted to the SRA, `hoodoos` leverages Pathogen Detection clusters to identify candidate transmission groups and pairs external Pathogen Detection outputs with local sequence analysis:
+* Dual Newick trees per cluster: Combines the Pathogen Detection tree (`.nwk`) with a local SKA2 / IQ-TREE phylogenetic tree.
+* Dual SNP outputs per cluster: Pairs Pathogen Detection SNP matrix data with local SKA2 / IQ-TREE SNP cluster results so epidemiologists can compare cluster structure and prioritize follow-up.
+* Tidy AMR tables: Formats AMR findings into clean tabular outputs suited for local dashboards.
+
+```mermaid
+flowchart TD
+    subgraph Inputs["Inputs & Config"]
+        TSV["Sample Sheet TSV\n(BioSample Accession, Genome Accession, file moves)"]
+        FASTA["Local Assemblies\n(fasta_dir / *.fasta.gz)"]
+        PARAMS["Parameters\n(bioproject, filter_amr, filter_organisms,\nmin_size, max_size, min_date, max_date, recent_months)"]
+    end
+
+    subgraph PD["NCBI Pathogen Detection"]
+        QUERY["PATHOGEN_DETECTION_QUERY\n(Match BioSamples, filter clusters,\ndate window, size, and AMR)"]
+        PD_DL["Download PD Cluster Files\n(SNP matrix & .nwk tree\nper recent cluster)"]
+        AMR_TIDY["Tidy AMR Table\n(Dashboard-ready AMR format)"]
+    end
+
+    subgraph LOCAL["Per-Cluster Local Phylogenetics"]
+        MATCH["Match Cluster Isolates\nto Local .fasta.gz Assemblies"]
+        SKA2["SKA2\n(Sketches & alignment)"]
+        IQTREE["IQ-TREE\n(Phylogenetic tree & SNP outputs)"]
+    end
+
+    subgraph OUT["Epidemiology & Dashboard Outputs"]
+        OUT_NWK["2 Newick Trees per Cluster\n(PD .nwk + SKA2/IQ-TREE .nwk)"]
+        OUT_SNP["2 SNP Outputs per Cluster\n(PD SNP matrix + local SNP cluster)"]
+        OUT_AMR["Tidy AMR Output\n(For local epi dashboard)"]
+    end
+
+    TSV --> QUERY
+    PARAMS --> QUERY
+    QUERY --> AMR_TIDY
+    QUERY --> PD_DL
+    QUERY --> MATCH
+    FASTA --> MATCH
+
+    MATCH --> SKA2
+    SKA2 --> IQTREE
+
+    PD_DL --> OUT_NWK
+    PD_DL --> OUT_SNP
+    IQTREE --> OUT_NWK
+    IQTREE --> OUT_SNP
+    AMR_TIDY --> OUT_AMR
+```
 
 ## Usage
 
 > [!NOTE]
 > If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/get_started/environment_setup/overview) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/get_started/run-your-first-pipeline) with `-profile test` before running the workflow on actual data.
 
-<!-- TODO nf-core: Describe the minimum required steps to execute the pipeline, e.g. how to prepare samplesheets.
-     Explain what rows and columns represent. For instance (please edit as appropriate):
+### Input Sample Sheet and Assemblies
 
-First, prepare a samplesheet with your input data that looks as follows:
+Prepare a tab-separated (`.tsv`) sample sheet containing your isolate identifiers—at minimum columns matching `--biosample_column` (default: `BioSample Accession`) and `--name_column` (default: `Lab Accession` or `Genome Accession`), plus any metadata or file-movement columns you track locally:
 
-`samplesheet.csv`:
+`samples.tsv`:
 
-```csv
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
+```tsv
+BioSample Accession	Genome Accession	Previous Path	Current Path
+SAMN12345678	GCA_028635255.3	/old/path/GCA_028635255.3.fasta.gz	/Volumes/NGS_2/pulsenet_and_arln/fastas/GCA_028635255.3.fasta.gz
 ```
 
-Each row represents a fastq file (single-end) or a pair of fastq files (paired end).
+Each row represents an isolate assembly (<Genome Accession>.fasta.gz) located in `--fasta_dir` (default: /Volumes/NGS_2/pulsenet_and_arln/fastas).
 
--->
+### Running the Pipeline
 
-Now, you can run the pipeline using:
-
-<!-- TODO nf-core: update the following command to include all required parameters for a minimal example -->
-
+Now, run the pipeline using:
 ```bash
 nextflow run erinyoung/hoodoos \
-   -profile <docker/singularity/.../institute> \
-   --input samplesheet.csv \
+   -profile <docker/singularity/apptainer/conda/.../institute> \
+   --input samples.tsv \
+   --fasta_dir /Volumes/NGS_2/pulsenet_and_arln/fastas \
    --outdir <OUTDIR>
 ```
 
+Filter clusters and AMR results by BioProject, organism, cluster size, collection date window, or recency:
+```bash
+nextflow run erinyoung/hoodoos \
+   -profile <docker/singularity/apptainer/conda/.../institute> \
+   --input samples.tsv \
+   --fasta_dir /Volumes/NGS_2/pulsenet_and_arln/fastas \
+   --bioproject PRJNA812595,PRJNA288601 \
+   --filter_amr bla \
+   --recent_months 3 \
+   --outdir <OUTDIR>
+```
 > [!WARNING]
-> Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/running/run-pipelines#using-parameter-files).
+
+> Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/running/run-pipelines#using-parameter-files). 
+
+
+### Details Matched to Your Setup
+
+* TSV format & columns: Matches `test_samples.tsv`, `BioSample Accession`, and `Genome Accession` / `Lab Accession` rather than FASTQ pairs.
+* Assembly lookup: Points to `--fasta_dir` (`<Genome Accession>.fasta.gz`) and preserves the `nf-core` parameter-passing warning at the bottom.
+
 
 ## Credits
 
 erinyoung/hoodoos was originally written by Erin Young.
-
-We thank the following people for their extensive assistance in the development of this pipeline:
-
-<!-- TODO nf-core: If applicable, make list of people who have also contributed -->
 
 ## Contributions and Support
 
