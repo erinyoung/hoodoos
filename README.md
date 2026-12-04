@@ -12,6 +12,23 @@
 [![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
 [![Launch on Seqera Platform](https://img.shields.io/badge/Launch%20%F0%9F%9A%80-Seqera%20Platform-%234256e7)](https://cloud.seqera.io/launch?pipeline=https://github.com/erinyoung/hoodoos)
 
+
+
+## THIS WORKFLOW IS UNDER CONSTRUCTION
+
+Seriously, nothing is connected.
+
+
+
+
+
+
+
+
+
+
+
+
 ## Introduction
 
 **erinyoung/hoodoos** is a bioinformatics pipeline that complements [NCBI Pathogen Detection](https://www.ncbi.nlm.nih.gov/pathogens/) clusters with local phylogenetics, SNP matrices, and dashboard-ready antimicrobial resistance (AMR) tables for local public health surveillance and epidemiological investigation.

@@ -11,6 +11,8 @@ include { SAMTOOLS_INDEX     } from '../../../modules/nf-core/samtools/index/mai
 // TODO : downloads bioproject metadata
 // TODO : matches to input tsv
 // TODO : download nwk and snp matrices for "recent" clusters
+// TODO : heatcluster
+// TODO : identify a node that isolates share (cluster X node X) for tabular format
 
 workflow PREPARE_PD_METADATA {
 
