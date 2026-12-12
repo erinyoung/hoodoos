@@ -23,7 +23,7 @@
                 },
                 "fasta_dir": {
                     "type": "string",
-                    "format": "file-path",
+                    "format": "directory-path",
                     "exists": true,
                     "schema": "assets/schema_input.json",
                     "description": "Path to directory containing FASTA files.",
@@ -34,6 +34,11 @@
                     "type": "string",
                     "default": "Lab Accession",
                     "description": "Column name matching the compressed FASTA filename (<name>.fasta.gz without .fasta.gz).",
+                    "fa_icon": "fas fa-tag"
+                },
+                "date_column": {
+                    "type": "string",
+                    "description": "Column name matching the date column (YYYY-MM-DD format).",
                     "fa_icon": "fas fa-tag"
                 },
                 "biosample_column": {

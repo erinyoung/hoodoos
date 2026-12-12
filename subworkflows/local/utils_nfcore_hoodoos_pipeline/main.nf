@@ -89,11 +89,11 @@ take:
     //
 
     ch_samples = input
-        ? channel.fromPath(input, checkIfExists: true)
+        ? channel.fromPath(input, checkIfExists: true, type: 'file')
         : channel.empty()
 
     ch_fasta_dir = fasta_dir
-        ? channel.fromPath(fasta_dir, checkIfExists: true)
+        ? channel.fromPath(fasta_dir, checkIfExists: true, type: 'dir')
         : channel.empty()
 
 

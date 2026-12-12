@@ -6,6 +6,8 @@
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_hoodoos_pipeline'
+include { PREPARE_PD_METADATA   } from '../subworkflows/local/prepare_pd_metadata'
+//include { cluster_isolates       } from '../subworkflows/local/cluster_isolates'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -18,11 +20,26 @@ workflow HOODOOS {
     take:
     ch_samples // channel: samplesheet read in from --input
     ch_fastas  // channel: directory designated by --fasta_dir where fasta files are located
-    outdir
+    outdir // path: output directory designated by --outdir
+    pd_params  // map: params for prepare_pd_metadata
+    cluster_params // map: params for cluster_isolates
 
     main:
 
     def ch_versions = channel.empty()
+
+    PREPARE_PD_METADATA(
+        ch_samples,
+        pd_params
+    )
+
+    //cluster_isolates(
+    //    prepare_pd_metadata.out.clusters,
+    //    ch_samples,
+    //    ch_fastas,
+    //    cluster_params
+   // )
+
 
     //
     // Collate and save software versions

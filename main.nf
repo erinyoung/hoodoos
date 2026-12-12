@@ -1,4 +1,3 @@
-
 #!/usr/bin/env nextflow
 
 /*
@@ -17,6 +16,26 @@ workflow {
 
     main:
 
+    def config = [
+        pd_params: [
+            bioproject: params.bioproject,
+            min_size: params.min_size,
+            min_date: params.min_date,
+            max_date: params.max_date,
+            recent_months: params.recent_months,
+            filter_organisms: params.filter_organisms,
+            filter_amr: params.filter_amr,
+            outdir: params.outdir
+        ],
+        cluster_params: [
+            max_size: params.max_size,
+            biosample_column: params.biosample_column,
+            name_column: params.name_column,
+            date_column: params.date_column,
+            outdir: params.outdir
+        ]
+    ]
+
     //
     // SUBWORKFLOW: Run initialization tasks
     //
@@ -27,6 +46,7 @@ workflow {
         args,
         params.outdir,
         params.input,
+        params.fasta_dir,
         params.help,
         params.help_full,
         params.show_hidden
@@ -36,9 +56,11 @@ workflow {
     // WORKFLOW: Run main analysis pipeline
     //
     HOODOOS(
-        PIPELINE_INITIALISATION.out.samplesheet,
+        PIPELINE_INITIALISATION.out.input_samplesheet,
         PIPELINE_INITIALISATION.out.fasta_directory,
-        params.outdir
+        params.outdir,
+        config.pd_params,
+        config.cluster_params
     )
 
     //

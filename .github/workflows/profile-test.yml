@@ -1,0 +1,62 @@
+name: Test -profile test
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: profile-test-${{ matrix.nxf_ver }}-${{ matrix.profile }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: "${{ matrix.nxf_ver }} | ${{ matrix.profile }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        nxf_ver:
+          - "25.10.4"
+          - "26.04.0"
+          - "latest-stable"
+        profile:
+          - conda
+          - docker
+          - apptainer
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+
+      - name: Clean up disk space
+        uses: jlumbroso/free-disk-space@main
+
+      - name: Install Nextflow
+        uses: nf-core/setup-nextflow@master
+        with:
+          version: "${{ matrix.nxf_ver }}"
+
+      - name: Set up Miniforge for conda
+        if: matrix.profile == 'conda'
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          channels: conda-forge,bioconda,defaults
+          channel-priority: strict
+          auto-activate-base: false
+
+      - name: Set up Apptainer
+        if: matrix.profile == 'apptainer'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apptainer
+          apptainer --version
+
+      - name: Run -profile test
+        env:
+          NXF_ANSI_LOG: "false"
+        run: |
+          nextflow run . \
+            -profile "test,${{ matrix.profile }}" \
+            --outdir "${{ runner.temp }}/results_${{ matrix.nxf_ver }}_${{ matrix.profile }}"

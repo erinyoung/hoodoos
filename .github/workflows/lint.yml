@@ -1,0 +1,32 @@
+name: nf-core pipelines lint
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: lint-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+        with:
+          fetch-depth: 0
+
+      - name: Set up Miniforge and nf-core tools
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          channels: conda-forge,bioconda,defaults
+          channel-priority: strict
+          activate-environment: nf-core
+          environment-file: <(printf "name: nf-core\nchannels:\n  - conda-forge\n  - bioconda\ndependencies:\n  - python=3.12\n  - nf-core\n")
+
+      - name: Run nf-core pipelines lint
+        shell: bash -l {0}
+        run: nf-core pipelines lint

@@ -1,35 +1,46 @@
-// TODO nf-core: If in doubt look at other nf-core/subworkflows to see how we are doing things! :)
-//               https://github.com/nf-core/modules/tree/master/subworkflows
-//               You can also ask for help via your pull request or on the #subworkflows channel on the nf-core Slack workspace:
-//               https://nf-co.re/join
-// TODO nf-core: A subworkflow SHOULD import at least two modules
-
-include { SAMTOOLS_SORT      } from '../../../modules/nf-core/samtools/sort/main'
-include { SAMTOOLS_INDEX     } from '../../../modules/nf-core/samtools/index/main'
+include { PATHOFETCH      } from '../../../modules/local/pathofetch'
+include { DOWNLOADPD } from '../../../modules/local/downloadpd'
+include { PDMERGEIN } from '../../../modules/local/pdmergein'
+include { RESISTOGRID } from '../../../modules/local/resistogrid'
 
 
-// TODO : downloads bioproject metadata
-// TODO : matches to input tsv
-// TODO : download nwk and snp matrices for "recent" clusters
 // TODO : heatcluster
 // TODO : identify a node that isolates share (cluster X node X) for tabular format
 
 workflow PREPARE_PD_METADATA {
 
     take:
-    // TODO nf-core: edit input (take) channels
-    ch_bam // channel: [ val(meta), [ bam ] ]
+    ch_samples // channel: samplesheet read in from --input
+    pd_params  // map: params for prepare_pd_metadata
 
     main:
-    // TODO nf-core: substitute modules here for the modules of your subworkflow
 
-    SAMTOOLS_SORT ( ch_bam )
+    // This uses python requests to download the bioproject metadata
+    // This is not a supported effort from Pathogen Detection, so it is 
+    // not run concurrently and will break if they change anything.
+    DOWNLOADPD(
+        pd_params
+    )
 
-    SAMTOOLS_INDEX ( SAMTOOLS_SORT.out.bam )
+    // This combines the downloaded bioproject metadata with the 
+    // input samplesheet to create a single csv file
+    PDMERGEIN(
+        DOWNLOADPD.out.csv,
+        ch_samples,
+        pd_params
+    )
+
+    // This splits the AMR column into a resistogrid matrix
+    RESISTOGRID(
+        PDMERGEIN.out.csv,
+        pd_params
+    )
+
+    PATHOFETCH(
+        PDMERGEIN.out.csv,
+    )
 
     emit:
-    // TODO nf-core: edit emitted channels
-    bam      = SAMTOOLS_SORT.out.bam           // channel: [ val(meta), [ bam ] ]
-    bai      = SAMTOOLS_INDEX.out.bai          // channel: [ val(meta), [ bai ] ]
-    csi      = SAMTOOLS_INDEX.out.csi          // channel: [ val(meta), [ csi ] ]
+    pd_csv = DOWNLOADPD.out.csv // path: pathogen_isolates.csv
+    resistogrid_matrix = RESISTOGRID.out.tsv // path: resistogrid_matrix.tsv
 }
