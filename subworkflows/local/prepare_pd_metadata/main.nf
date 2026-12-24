@@ -36,9 +36,9 @@ workflow PREPARE_PD_METADATA {
         pd_params
     )
 
-    PATHOFETCH(
-        PDMERGEIN.out.csv,
-    )
+    //#PATHOFETCH(
+    //#    PDMERGEIN.out.csv,
+    //#)
 
     emit:
     pd_csv = DOWNLOADPD.out.csv // path: pathogen_isolates.csv

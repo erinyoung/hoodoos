@@ -13,35 +13,30 @@ process RESISTOGRID {
 
     output:
     path "resistogrid_matrix.tsv", emit: tsv
-    tuple val("${task.process}"), val('resistogrid'), eval('resistogrid -v 2>&1 | awk \'{print NF}\''), topic: versions, emit: versions_resistogrid
+    tuple val("${task.process}"), val('resistogrid'), eval('python3 -c "import importlib.metadata as m; print(m.version(\'resistogrid\'))"'), topic: versions, emit: versions_resistogrid
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
     def args            = task.ext.args ?: ''
-    def gene_filter_arg = pd_params.filter_amr ? "-g \"${pd_params.filter_amr}\"" : ''
+    def bio_col         = pd_params.biosample_column ?: params.biosample_column ?: 'BioSample Accession'
+    def gene_filter_arg = pd_params.filter_amr ? "--gene-filter ${pd_params.filter_amr}" : ''
     """
-    resistogrid \\
-        -f ${input_file} \\
-        -o resistogrid_matrix.tsv \\
-        --group-by hierarchical \\
+    build_amr_matrix.py \\
+        --input "${input_file}" \\
+        --output resistogrid_matrix.tsv \\
+        --id-col "${bio_col}" \\
         ${gene_filter_arg} \\
         ${args}
     """
 
     stub:
     def args            = task.ext.args ?: ''
-    def prefix          = task.ext.prefix ?: (pd_params.id ?: pd_params.bioproject ?: 'resistogrid')
-    def gene_filter_arg = pd_params.filter_amr ? "-g \"${pd_params.filter_amr}\"" : ''
-
+    def bio_col         = pd_params.biosample_column ?: params.biosample_column ?: 'BioSample Accession'
+    def gene_filter_arg = pd_params.filter_amr ? "--gene-filter ${pd_params.filter_amr}" : ''
     """
-    echo "resistogrid \\
-        -f ${input_file} \\
-        -o resistogrid_matrix.tsv \\
-        --group-by hierarchical \\
-        ${gene_filter_arg} \\
-        ${args}"
+    echo "build_amr_matrix.py --input ${input_file} --output resistogrid_matrix.tsv --id-col '${bio_col}' ${gene_filter_arg} ${args}"
     touch resistogrid_matrix.tsv
     """
 }
