@@ -1,20 +1,19 @@
-// TODO nf-core: If in doubt look at other nf-core/subworkflows to see how we are doing things! :)
-//               https://github.com/nf-core/modules/tree/master/subworkflows
-//               You can also ask for help via your pull request or on the #subworkflows channel on the nf-core Slack workspace:
-//               https://nf-co.re/join
-// TODO nf-core: A subworkflow SHOULD import at least two modules
-
 include { SAMTOOLS_SORT      } from '../../../modules/nf-core/samtools/sort/main'
 include { SAMTOOLS_INDEX     } from '../../../modules/nf-core/samtools/index/main'
 
-// TODO : takes "recent" clusters
-// TODO : takes isolates not in pd and compares them to the "recent" clusters
-// TODO : runs ska2
-// TODO : runs iqtree
-// TODO : runs snp dists
-// TODO : runs seqkit stats
-// TODO : runs heatcluster
-// TODO : runs amrfinder on isolates not in pd
+// TODO : this workflow uses the local fasta.gz files and creates trees that are more concentrated
+// TODO : there is a caveat that some local fasta.gz files haven't been assigned a cluster in pd
+// TODO : so we must look at the fasta.gz files and compare these to recent clusters to see if they
+// TODO : should be included
+
+// TODO : phase 1: takes "recent" clusters
+// TODO : phase 1: takes isolates not in pd and compares them to the "recent" clusters with .. ska? skani?
+// TODO : phase 2: runs ska2
+// TODO : phase 2: runs iqtree
+// TODO : phase 2: runs snp dists
+// TODO : phase 3: runs seqkit stats on in put fasta files
+// TODO : phase 5 (phase 4 is in prior subworkflow): runs heatcluster
+// TODO : phase 6: runs amrfinder on isolates not in pd
 
 workflow CLUSTER_ISOLATES {
 

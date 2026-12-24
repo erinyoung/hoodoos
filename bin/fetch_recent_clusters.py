@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Filter merged_input.csv for recent entries (is_recent == True), fetch SNP
+Filter merged_input.tsv/csv for recent entries (is_recent == True), fetch SNP
 distance matrices and Newick trees via pathofetch for unique
 (organism, pdg_id, cluster_id) clusters.
 """
@@ -32,6 +32,16 @@ def _clean_optional(val: Optional[str]) -> Optional[str]:
     return cleaned
 
 
+def _detect_delimiter(path: Path) -> str:
+    if path.suffix.lower() in {".tsv", ".tab"}:
+        return "\t"
+    with path.open("r", newline="", encoding="utf-8-sig") as fh:
+        sample = fh.readline()
+    if "\t" in sample and sample.count("\t") >= sample.count(","):
+        return "\t"
+    return ","
+
+
 def get_recent_clusters(csv_path: Path) -> Tuple[List[Tuple[str, Optional[str], str]], int]:
     """
     Return unique (organism, pdg_id, cluster_id) tuples where is_recent is True,
@@ -40,11 +50,13 @@ def get_recent_clusters(csv_path: Path) -> Tuple[List[Tuple[str, Optional[str], 
     clusters: List[Tuple[str, Optional[str], str]] = []
     seen: Set[Tuple[str, Optional[str], str]] = set()
     recent_row_count = 0
+    delimiter = _detect_delimiter(csv_path)
 
-    with csv_path.open("r", newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
+    with csv_path.open("r", newline="", encoding="utf-8-sig") as fh:
+        reader = csv.DictReader(fh, delimiter=delimiter)
         required = {"erd_group", "is_recent"}
-        fieldnames = set(reader.fieldnames or [])
+        fieldnames = { (h or "").strip() for h in (reader.fieldnames or []) }
+        reader.fieldnames = [ (h or "").strip() for h in (reader.fieldnames or []) ]
         missing = required - fieldnames
         if missing:
             raise ValueError(f"Missing required column(s) in {csv_path}: {sorted(missing)}")
@@ -80,7 +92,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Download SNP matrices and Newick trees via pathofetch for recent clusters."
     )
-    parser.add_argument("-i", "--input", required=True, type=Path, help="Path to merged_input.csv")
+    parser.add_argument("-i", "--input", required=True, type=Path, help="Path to merged_input.tsv or .csv")
     parser.add_argument("-o", "--outdir", type=Path, default=Path("pathofetch_recent"), help="Output directory")
     parser.add_argument("--qc", action="store_true", help="Also generate pathofetch QC CSVs")
     parser.add_argument(

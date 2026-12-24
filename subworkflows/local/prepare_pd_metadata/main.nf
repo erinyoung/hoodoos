@@ -36,11 +36,14 @@ workflow PREPARE_PD_METADATA {
         pd_params
     )
 
-    //#PATHOFETCH(
-    //#    PDMERGEIN.out.csv,
-    //#)
+    PATHOFETCH(
+        RESISTOGRID.out.tsv,
+    )
 
     emit:
-    pd_csv = DOWNLOADPD.out.csv // path: pathogen_isolates.csv
-    resistogrid_matrix = RESISTOGRID.out.tsv // path: resistogrid_matrix.tsv
+    pd_csv           = DOWNLOADPD.out.csv      // path: pathogen_isolates.csv
+    input_merged_csv = PDMERGEIN.out.csv       // path: merged_input.csv
+    resistogrid_matrix = RESISTOGRID.out.tsv   // path: resistogrid_matrix.tsv
+    //pathofetch_dir   = PATHOFETCH.out.dir      // or PATHOFETCH.out.recent_dir (matches results/pathofetch/pathofetch_recent)
+
 }
