@@ -1,0 +1,412 @@
+{
+  "generated_at_utc": "2026-12-24T17:09:36.854199+00:00",
+  "endpoint": "https://www.ncbi.nlm.nih.gov/pathogens/pathogens-srv/",
+  "collection": "isolates",
+  "filter": "*",
+  "fl_used": "*",
+  "sampled_rows": 1000,
+  "response_top_level_keys": [
+    "ngout",
+    "success"
+  ],
+  "field_count": 79,
+  "fields": [
+    "AMR_genotypes",
+    "AMR_genotypes_core",
+    "IFSAC_category",
+    "LibraryLayout",
+    "Platform",
+    "Run",
+    "_version_",
+    "amrfinderplus_analysis_type",
+    "amrfinderplus_applied",
+    "amrfinderplus_version",
+    "asm_acc",
+    "asm_display_name",
+    "asm_level",
+    "asm_stats_contig_n50",
+    "asm_stats_length_bp",
+    "asm_stats_n_contig",
+    "assembly_method",
+    "assembly_uid",
+    "attribute_package",
+    "bioproject_acc",
+    "bioproject_center",
+    "biosample_acc",
+    "cluster_size",
+    "clustered",
+    "collected_by",
+    "collection_date",
+    "complete_fl",
+    "computed_types",
+    "creation_date",
+    "epi_type",
+    "erd_group",
+    "erd_group_acc",
+    "food_origin",
+    "fullasm_id",
+    "geo_loc_name",
+    "host",
+    "host_disease",
+    "id",
+    "isolate_identifiers",
+    "isolate_name_alias",
+    "isolation_source",
+    "kmer_group",
+    "kmer_group_acc",
+    "lat_lon",
+    "major_contributor",
+    "mindiff",
+    "minsame",
+    "new",
+    "number_amr_genes",
+    "number_core_amr_genes",
+    "number_drugs_intermediate",
+    "number_drugs_resistant",
+    "number_drugs_susceptible",
+    "number_drugs_tested",
+    "number_stress_genes",
+    "number_virulence_genes",
+    "parent_group",
+    "property",
+    "refgene_db_version",
+    "sample_name",
+    "scientific_name",
+    "serovar",
+    "sort_order",
+    "source_type",
+    "species_taxid",
+    "sra_center",
+    "sra_release_date",
+    "strain",
+    "stress_genotypes",
+    "target_acc",
+    "target_creation_date",
+    "taxgroup_name",
+    "taxgroup_name_short",
+    "taxid",
+    "tree_node_ids",
+    "updatedate",
+    "virulence_genotypes",
+    "wgs_acc_prefix",
+    "wgs_master_acc"
+  ],
+  "coverage": {
+    "AMR_genotypes": {
+      "non_empty_rows": 968,
+      "coverage_ratio": 0.968
+    },
+    "AMR_genotypes_core": {
+      "non_empty_rows": 681,
+      "coverage_ratio": 0.681
+    },
+    "IFSAC_category": {
+      "non_empty_rows": 6,
+      "coverage_ratio": 0.006
+    },
+    "LibraryLayout": {
+      "non_empty_rows": 973,
+      "coverage_ratio": 0.973
+    },
+    "Platform": {
+      "non_empty_rows": 973,
+      "coverage_ratio": 0.973
+    },
+    "Run": {
+      "non_empty_rows": 973,
+      "coverage_ratio": 0.973
+    },
+    "_version_": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "amrfinderplus_analysis_type": {
+      "non_empty_rows": 991,
+      "coverage_ratio": 0.991
+    },
+    "amrfinderplus_applied": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "amrfinderplus_version": {
+      "non_empty_rows": 991,
+      "coverage_ratio": 0.991
+    },
+    "asm_acc": {
+      "non_empty_rows": 140,
+      "coverage_ratio": 0.14
+    },
+    "asm_display_name": {
+      "non_empty_rows": 140,
+      "coverage_ratio": 0.14
+    },
+    "asm_level": {
+      "non_empty_rows": 140,
+      "coverage_ratio": 0.14
+    },
+    "asm_stats_contig_n50": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "asm_stats_length_bp": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "asm_stats_n_contig": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "assembly_method": {
+      "non_empty_rows": 140,
+      "coverage_ratio": 0.14
+    },
+    "assembly_uid": {
+      "non_empty_rows": 140,
+      "coverage_ratio": 0.14
+    },
+    "attribute_package": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "bioproject_acc": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "bioproject_center": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "biosample_acc": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "cluster_size": {
+      "non_empty_rows": 813,
+      "coverage_ratio": 0.813
+    },
+    "clustered": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "collected_by": {
+      "non_empty_rows": 883,
+      "coverage_ratio": 0.883
+    },
+    "collection_date": {
+      "non_empty_rows": 996,
+      "coverage_ratio": 0.996
+    },
+    "complete_fl": {
+      "non_empty_rows": 140,
+      "coverage_ratio": 0.14
+    },
+    "computed_types": {
+      "non_empty_rows": 379,
+      "coverage_ratio": 0.379
+    },
+    "creation_date": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "epi_type": {
+      "non_empty_rows": 993,
+      "coverage_ratio": 0.993
+    },
+    "erd_group": {
+      "non_empty_rows": 813,
+      "coverage_ratio": 0.813
+    },
+    "erd_group_acc": {
+      "non_empty_rows": 813,
+      "coverage_ratio": 0.813
+    },
+    "food_origin": {
+      "non_empty_rows": 4,
+      "coverage_ratio": 0.004
+    },
+    "fullasm_id": {
+      "non_empty_rows": 140,
+      "coverage_ratio": 0.14
+    },
+    "geo_loc_name": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "host": {
+      "non_empty_rows": 461,
+      "coverage_ratio": 0.461
+    },
+    "host_disease": {
+      "non_empty_rows": 311,
+      "coverage_ratio": 0.311
+    },
+    "id": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "isolate_identifiers": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "isolate_name_alias": {
+      "non_empty_rows": 317,
+      "coverage_ratio": 0.317
+    },
+    "isolation_source": {
+      "non_empty_rows": 675,
+      "coverage_ratio": 0.675
+    },
+    "kmer_group": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "kmer_group_acc": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "lat_lon": {
+      "non_empty_rows": 352,
+      "coverage_ratio": 0.352
+    },
+    "major_contributor": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "mindiff": {
+      "non_empty_rows": 398,
+      "coverage_ratio": 0.398
+    },
+    "minsame": {
+      "non_empty_rows": 809,
+      "coverage_ratio": 0.809
+    },
+    "new": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "number_amr_genes": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "number_core_amr_genes": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "number_drugs_intermediate": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "number_drugs_resistant": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "number_drugs_susceptible": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "number_drugs_tested": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "number_stress_genes": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "number_virulence_genes": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "parent_group": {
+      "non_empty_rows": 813,
+      "coverage_ratio": 0.813
+    },
+    "property": {
+      "non_empty_rows": 979,
+      "coverage_ratio": 0.979
+    },
+    "refgene_db_version": {
+      "non_empty_rows": 991,
+      "coverage_ratio": 0.991
+    },
+    "sample_name": {
+      "non_empty_rows": 550,
+      "coverage_ratio": 0.55
+    },
+    "scientific_name": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "serovar": {
+      "non_empty_rows": 427,
+      "coverage_ratio": 0.427
+    },
+    "sort_order": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "source_type": {
+      "non_empty_rows": 387,
+      "coverage_ratio": 0.387
+    },
+    "species_taxid": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "sra_center": {
+      "non_empty_rows": 973,
+      "coverage_ratio": 0.973
+    },
+    "sra_release_date": {
+      "non_empty_rows": 973,
+      "coverage_ratio": 0.973
+    },
+    "strain": {
+      "non_empty_rows": 624,
+      "coverage_ratio": 0.624
+    },
+    "stress_genotypes": {
+      "non_empty_rows": 945,
+      "coverage_ratio": 0.945
+    },
+    "target_acc": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "target_creation_date": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "taxgroup_name": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "taxgroup_name_short": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "taxid": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "tree_node_ids": {
+      "non_empty_rows": 675,
+      "coverage_ratio": 0.675
+    },
+    "updatedate": {
+      "non_empty_rows": 1000,
+      "coverage_ratio": 1.0
+    },
+    "virulence_genotypes": {
+      "non_empty_rows": 545,
+      "coverage_ratio": 0.545
+    },
+    "wgs_acc_prefix": {
+      "non_empty_rows": 137,
+      "coverage_ratio": 0.137
+    },
+    "wgs_master_acc": {
+      "non_empty_rows": 137,
+      "coverage_ratio": 0.137
+    }
+  }
+}

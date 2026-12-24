@@ -287,7 +287,7 @@ def main() -> int:
         return 1
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    merged_df.to_csv(args.output, index=False)
+    merged_df.to_csv(args.output, sep="\t", index=False)
     logging.info("Wrote %d rows to %s", len(merged_df), args.output)
     return 0
 
