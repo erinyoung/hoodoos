@@ -35,6 +35,7 @@ FIELDS_TO_EXTRACT = [
     "taxgroup_name_short",
     "kmer_group",
     "erd_group",
+    'target_acc',
     "geo_loc_name",
 ]
 
