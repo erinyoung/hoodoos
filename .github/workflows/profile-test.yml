@@ -5,14 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: profile-test-${{ matrix.nxf_ver }}-${{ matrix.profile }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
   test:
     name: "${{ matrix.nxf_ver }} | ${{ matrix.profile }}"
     runs-on: ubuntu-latest
+    concurrency:
+      group: profile-test-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:

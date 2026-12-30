@@ -1,4 +1,4 @@
-name: nf-core pipelines schema lint
+name: Validate schema
 
 on:
   pull_request:
@@ -6,27 +6,24 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: schema-lint-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  schema-lint:
+  schema:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@main
-        with:
-          fetch-depth: 0
 
-      - name: Set up Miniforge and nf-core tools
-        uses: conda-incubator/setup-miniconda@v3
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          miniforge-version: latest
-          channels: conda-forge,bioconda,defaults
-          channel-priority: strict
-          activate-environment: nf-core
-          environment-file: <(printf "name: nf-core\nchannels:\n  - conda-forge\n  - bioconda\ndependencies:\n  - python=3.12\n  - nf-core\n")
+          python-version: "3.12"
 
-      - name: Run nf-core pipelines schema lint
-        shell: bash -l {0}
+      - name: Install nf-core tools
+        run: pip install --upgrade pip nf-core
+
+      - name: Validate schema structure (nf-core)
         run: nf-core pipelines schema lint
