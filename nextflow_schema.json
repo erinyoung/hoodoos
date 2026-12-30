@@ -38,7 +38,7 @@
                 },
                 "date_column": {
                     "type": "string",
-                    "description": "Column name matching the date column (YYYY-MM-DD format).",
+                    "description": "Column name matching the date column (YYYY-MM-DD format) for subsampling clusters.",
                     "fa_icon": "fas fa-tag"
                 },
                 "biosample_column": {
@@ -95,9 +95,9 @@
             "properties": {
                 "min_size": {
                     "type": "integer",
-                    "default": 2,
+                    "default": 4,
                     "minimum": 1,
-                    "description": "Minimum number of isolates required in a cluster.",
+                    "description": "Minimum number of isolates required in a cluster. IQTREE requires 4+.",
                     "fa_icon": "fas fa-sort-numeric-down"
                 },
                 "max_size": {

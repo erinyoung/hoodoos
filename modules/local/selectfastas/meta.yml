@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 # # TODO nf-core: Add a description of the module and list keywords
-name: "ska2"
+name: "selectfastas"
 description: write your description here
 keywords:
   - sort
@@ -8,13 +8,13 @@ keywords:
   - genomics
 tools:
   ## TODO nf-core: Add a description and other details for the software below
-  - "ska2":
-      description: "SKA (Split Kmer Analysis) version 2."
-      homepage: "None"
-      documentation: "None"
-      tool_dev_url: "https://github.com/bacpop/ska.rust"
+  - "selectfastas":
+      description: ""
+      homepage: ""
+      documentation: ""
+      tool_dev_url: ""
       doi: ""
-      licence: ["Apache-2.0"]
+      licence: null
       identifier: null
 
 input:
@@ -36,27 +36,13 @@ output:
           - edam: http://edamontology.org/format_2572 # BAM
           - edam: http://edamontology.org/format_2573 # CRAM
           - edam: http://edamontology.org/format_3462 # SAM
-  versions_ska2:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - ska2:
-          type: string
-          description: The name of the tool
-      - ska2 --version:
-          type: eval
-          description: The expression to obtain the version of the tool
-topics:
   versions:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - ska2:
-          type: string
-          description: The name of the tool
-      - ska2 --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: versions.yml
+        ontologies:
+          - edam: http://edamontology.org/format_3750 # YAML
 authors:
   - "@erinyoung"
 maintainers:

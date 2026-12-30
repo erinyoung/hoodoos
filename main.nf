@@ -19,7 +19,6 @@ workflow {
     def config = [
         pd_params: [
             bioproject: params.bioproject,
-            min_size: params.min_size,
             min_date: params.min_date,
             max_date: params.max_date,
             recent_months: params.recent_months,
@@ -29,6 +28,7 @@ workflow {
         ],
         cluster_params: [
             max_size: params.max_size,
+            min_size: params.min_size,
             biosample_column: params.biosample_column,
             name_column: params.name_column,
             date_column: params.date_column,

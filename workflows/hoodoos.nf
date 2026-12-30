@@ -6,8 +6,8 @@
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_hoodoos_pipeline'
-include { PREPARE_PD_METADATA   } from '../subworkflows/local/prepare_pd_metadata'
-//include { cluster_isolates       } from '../subworkflows/local/cluster_isolates'
+include { PREPARE_PD_METADATA } from '../subworkflows/local/prepare_pd_metadata'
+include { CLUSTER_ISOLATES    } from '../subworkflows/local/cluster_isolates'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -33,13 +33,11 @@ workflow HOODOOS {
         pd_params
     )
 
-    //cluster_isolates(
-    //    prepare_pd_metadata.out.clusters,
-    //    ch_samples,
-    //    ch_fastas,
-    //    cluster_params
-   // )
-
+    CLUSTER_ISOLATES(
+        PREPARE_PD_METADATA.out.resistogrid_matrix,
+        ch_fastas,
+        cluster_params
+    )
 
     //
     // Collate and save software versions
