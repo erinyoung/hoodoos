@@ -225,3 +225,4 @@ __marimo__/
 # else
 .hooks/*
 .vscode*
+**/@eaDir/
