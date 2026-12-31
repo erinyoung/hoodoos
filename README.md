@@ -101,7 +101,7 @@ flowchart LR
 
 Prepare a tab-separated (`.tsv`) sample sheet to match metadata downloaded from the designated BioProject on Pathogen Detection.
 
-The minimum required columns are `--biosample_column` (default: `BioSample Accession`) and `--name_column` (default: `Lab Accession` or `Genome Accession`). Using a `Collection Date` column for subsampling is planned for a future release.
+The minimum required columns are `--biosample_column` (default: `BioSample Accession`) and `--name_column` (default: `Lab Accession`). Using a `Collection Date` column for subsampling is planned for a future release.
 
 Example `samples.tsv`:
 
