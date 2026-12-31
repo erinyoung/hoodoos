@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "prepare_pd_metadata"
-description: Download NCBI Pathogen Detection isolate metadata, merge it with the input samplesheet, pivot AMR genotypes into a matrix, and fetch recent cluster files.
+description: Download Pathogen Detection metadata, merge with the samplesheet, build an AMR matrix, and fetch recent cluster files.
 keywords:
   - pathogen detection
   - metadata
@@ -14,35 +14,32 @@ components:
 input:
   - ch_samples:
       type: file
-      description: |
-        Input samplesheet TSV containing isolate identifiers (e.g., BioSample Accession and Lab/Genome Accession).
-        Structure: [ path(samplesheet) ]
+      description: Input samplesheet TSV
       pattern: "*.{tsv,csv}"
   - pd_params:
       type: map
-      description: |
-        Map of Pathogen Detection query, filtering, and column parameters (e.g., bioproject, min_date, max_date, recent_months, filter_organisms, filter_amr, biosample_column, outdir).
+      description: Pathogen Detection query and filtering parameters
 output:
   - pd_csv:
-      - type: file
-        description: Downloaded Pathogen Detection isolate table (pathogen_isolates.csv)
-        pattern: "pathogen_isolates.csv"
+      type: file
+      description: Downloaded Pathogen Detection isolate table
+      pattern: "pathogen_isolates.csv"
   - input_merged_csv:
-      - type: file
-        description: Merged sample sheet and Pathogen Detection metadata (merged_input.csv)
-        pattern: "merged_input.csv"
+      type: file
+      description: Merged sample sheet and Pathogen Detection metadata
+      pattern: "merged_input.csv"
   - resistogrid_matrix:
-      - type: file
-        description: Sample-by-gene AMR matrix (resistogrid_matrix.tsv)
-        pattern: "resistogrid_matrix.tsv"
+      type: file
+      description: Sample-by-gene AMR matrix
+      pattern: "resistogrid_matrix.tsv"
   - pathofetch_manifest:
-      - type: file
-        description: Manifest of fetched recent clusters (pathofetch_recent/recent_clusters_manifest.tsv)
-        pattern: "pathofetch_recent/recent_clusters_manifest.tsv"
-  versions:
-      - type: file
-        description: Software version tuples emitted by subworkflow modules
-        pattern: "versions.yml"
+      type: file
+      description: Manifest of fetched recent clusters
+      pattern: "pathofetch_recent/recent_clusters_manifest.tsv"
+  - versions.yml:
+      type: file
+      description: Software version tuples emitted by subworkflow modules
+      pattern: "versions.yml"
 authors:
   - "@erinyoung"
 maintainers:

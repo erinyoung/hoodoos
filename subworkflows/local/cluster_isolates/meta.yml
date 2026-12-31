@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "cluster_isolates"
-description: Match isolate assemblies to Pathogen Detection clusters, recruit related genomes with skani, filter cluster sizes, and run SKA2, snp-dists, and IQ-TREE phylogenetics.
+description: Match assemblies to Pathogen Detection clusters, recruit isolates with skani, filter clusters, and run SKA2, snp-dists, and IQ-TREE.
 keywords:
   - clustering
   - phylogenetics
@@ -19,49 +19,40 @@ components:
 input:
   - ch_resistogrid_tsv:
       type: file
-      description: |
-        Sample-by-gene AMR matrix TSV produced by RESISTOGRID.
-        Structure: [ path(resistogrid_matrix.tsv) ]
+      description: Sample-by-gene AMR matrix TSV
       pattern: "*.tsv"
   - ch_fasta_dir:
       type: directory
-      description: |
-        Directory containing compressed isolate assemblies.
-        Structure: [ path(fasta_dir) ]
+      description: Directory of isolate FASTA files
       pattern: "*.{fasta,fa,fna}.gz"
   - cluster_params:
       type: map
-      description: |
-        Map of clustering and column parameters (e.g., min_size, max_size, name_column, biosample_column, outdir).
+      description: Clustering and column parameters
 output:
-  - cluster_dirs:
-      - type: directory
-        description: Combined cluster assembly directories emitted after recruitment
-        pattern: "combined/*"
-  - matched_dirs:
-      - type: directory
-        description: Per-cluster directories of assemblies matched to Pathogen Detection
-        pattern: "matched/*"
-  - unmatched_dir:
-      - type: directory
-        description: Directory of assemblies not matched to a Pathogen Detection cluster
-        pattern: "unmatched"
-  - selection_tsv:
-      - type: file
-        description: Manifest of selected and unmatched isolates
-        pattern: "selected_isolates.tsv"
-  - recruitment_tsv:
-      - type: file
-        description: Per-cluster skani recruitment results
-        pattern: "*.skani_recruitment.tsv"
-  - bounds_tsv:
-      - type: file
-        description: Per-cluster ANI threshold bounds from skani recruitment
-        pattern: "*.cluster_ani_bounds.tsv"
-  versions:
-      - type: file
-        description: Software version tuples emitted by subworkflow modules
-        pattern: "versions.yml"
+  - skf:
+      type: file
+      description: SKA2 sketch files generated for each cluster
+      pattern: "*.skf"
+  - aln:
+      type: file
+      description: Alignment files produced from SKA2 sketches
+      pattern: "*.aln"
+  - distances:
+      type: file
+      description: Pairwise distance outputs from SKA2
+      pattern: "*.distances.tsv"
+  - phylogeny:
+      type: file
+      description: Phylogenetic tree files inferred by IQ-TREE
+      pattern: "*.treefile"
+  - snpdists:
+      type: file
+      description: Pairwise SNP distance matrices from snp-dists
+      pattern: "*.tsv"
+  - versions.yml:
+      type: file
+      description: Software version tuples emitted by subworkflow modules
+      pattern: "versions.yml"
 authors:
   - "@erinyoung"
 maintainers:
