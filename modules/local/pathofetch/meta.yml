@@ -1,51 +1,58 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "pathofetch"
-description: write your description here
+description: Download SNP distance matrices, Newick trees, tarballs, and QC summaries for recent NCBI Pathogen Detection clusters.
 keywords:
-  - sort
-  - example
+  - pathogen detection
+  - phylogenetics
+  - snp matrix
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - "pathofetch":
-      description: "Download SNP matrices from NCBI Pathogen Detection"
-      homepage: "None"
-      documentation: "None"
-      tool_dev_url: "None"
-      doi: ""
+      description: "Download SNP matrices and cluster artifacts from NCBI Pathogen Detection."
+      homepage: "https://github.com/erinyoung/pathofetch"
+      documentation: "https://github.com/erinyoung/pathofetch"
       licence: ["GPL v3"]
-      identifier: null
-
 input:
-  - bam:
+  - merged_csv:
       type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
+      description: Merged Pathogen Detection and sample sheet CSV
+      pattern: "*.csv"
 output:
-  bam:
-    - "*.bam":
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
-  versions_pathofetch:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - pathofetch:
-          type: string
-          description: The name of the tool
-      - pathofetch --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+  - snp_matrices:
+      - "pathofetch_recent/matrices/*.snp_distance_matrix.csv":
+          type: file
+          description: Per-cluster SNP distance matrices
+          pattern: "*.snp_distance_matrix.csv"
+  - newick_trees:
+      - "pathofetch_recent/trees/*.newick_tree.newick":
+          type: file
+          description: Per-cluster Newick phylogenetic trees
+          pattern: "*.newick_tree.newick"
+  - tarballs:
+      - "pathofetch_recent/tarballs/*.tar.gz":
+          type: file
+          description: Per-cluster downloaded archive tarballs
+          pattern: "*.tar.gz"
+  - qc_files:
+      - "pathofetch_recent/qc/*.qc.csv":
+          type: file
+          description: Per-cluster QC summary tables
+          pattern: "*.qc.csv"
+  - manifest:
+      - "pathofetch_recent/recent_clusters_manifest.tsv":
+          type: file
+          description: Manifest of fetched clusters and artifact paths
+          pattern: "*.tsv"
+  - versions_pathofetch:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - pathofetch:
+            type: string
+            description: The name of the tool
+        - pathofetch --version:
+            type: eval
+            description: Expression to obtain the pathofetch version
 topics:
   versions:
     - - ${task.process}:
@@ -56,7 +63,7 @@ topics:
           description: The name of the tool
       - pathofetch --version:
           type: eval
-          description: The expression to obtain the version of the tool
+          description: Expression to obtain the pathofetch version
 authors:
   - "@erinyoung"
 maintainers:

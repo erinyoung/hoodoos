@@ -1,62 +1,64 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "filterclusters"
-description: write your description here
+description: Filter and optionally subsample cluster assembly directories using minimum and maximum size thresholds.
 keywords:
-  - sort
-  - example
+  - clusters
+  - filtering
+  - subsampling
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
-  - "filterclusters":
-      description: ""
-      homepage: ""
-      documentation: ""
-      tool_dev_url: ""
-      doi: ""
-      licence: null
-      identifier: null
-
+  - "filter_clusters.py":
+      description: "Filters cluster assembly directories and writes size summary and kept-sample manifests."
+      licence: ["MIT"]
 input:
-  - bam:
-      type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
+  - - cluster_id:
+        type: string
+        description: Cluster identifier
+    - cluster_dir:
+        type: directory
+        description: Directory containing cluster FASTA files
+  - min_size:
+      type: integer
+      description: Minimum number of isolates required to keep a cluster
+  - max_size:
+      type: integer
+      description: Maximum number of isolates to retain (0 for unlimited)
 output:
-  bam:
-    - "*.bam":
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
-  versions_filterclusters:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - filterclusters:
-          type: string
-          description: The name of the tool
-      - filterclusters --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+  - filtered_dirs:
+      - "filtered/*":
+          type: directory
+          description: Filtered per-cluster FASTA directories
+  - summary_tsv:
+      - "*.cluster_size_summary.tsv":
+          type: file
+          description: Per-cluster size and subsampling summary
+          pattern: "*.cluster_size_summary.tsv"
+  - kept_tsv:
+      - "*.kept_samples.tsv":
+          type: file
+          description: Samples retained after filtering and subsampling
+          pattern: "*.kept_samples.tsv"
+  - versions_python:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - python:
+            type: string
+            description: Runtime used to execute filter_clusters.py
+        - python3 --version | sed 's/Python //':
+            type: eval
+            description: Expression to obtain the Python version
 topics:
   versions:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - filterclusters:
+      - python:
           type: string
-          description: The name of the tool
-      - filterclusters --version:
+          description: Runtime used to execute filter_clusters.py
+      - python3 --version | sed 's/Python //':
           type: eval
-          description: The expression to obtain the version of the tool
+          description: Expression to obtain the Python version
 authors:
   - "@erinyoung"
 maintainers:

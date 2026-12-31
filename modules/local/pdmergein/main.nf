@@ -4,8 +4,8 @@ process PDMERGEIN {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/YOUR-TOOL-HERE':
-        'quay.io/biocontainers/YOUR-TOOL-HERE' }"
+        'https://depot.galaxyproject.org/singularity/python:3.12' :
+        'quay.io/biocontainers/python:3.12' }"
 
     input:
     path pd_file
@@ -14,6 +14,7 @@ process PDMERGEIN {
 
     output:
     path "merged_input.csv", emit: csv
+    tuple val("${task.process}"), val('python'), eval("python3 --version | sed 's/Python //'"), topic: versions, emit: versions_python
 
     when:
     task.ext.when == null || task.ext.when
@@ -38,7 +39,7 @@ process PDMERGEIN {
     stub:
     def args = task.ext.args ?: ''
     """
-    echo "$args"
-    touch merged_input.csv
+    echo "stub args: ${args}"
+    cp "${moduleDir}/tests/data/merged_input.csv" merged_input.csv
     """
 }

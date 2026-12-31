@@ -1,11 +1,7 @@
-include { PATHOFETCH      } from '../../../modules/local/pathofetch'
-include { DOWNLOADPD } from '../../../modules/local/downloadpd'
-include { PDMERGEIN } from '../../../modules/local/pdmergein'
+include { DOWNLOADPD  } from '../../../modules/local/downloadpd'
+include { PDMERGEIN   } from '../../../modules/local/pdmergein'
 include { RESISTOGRID } from '../../../modules/local/resistogrid'
-
-
-// TODO : heatcluster
-// TODO : identify a node that isolates share (cluster X node X) for tabular format
+include { PATHOFETCH  } from '../../../modules/local/pathofetch'
 
 workflow PREPARE_PD_METADATA {
 
@@ -15,35 +11,35 @@ workflow PREPARE_PD_METADATA {
 
     main:
 
-    // This uses python requests to download the bioproject metadata
-    // This is not a supported effort from Pathogen Detection, so it is 
-    // not run concurrently and will break if they change anything.
-    DOWNLOADPD(
+    // NCBI Pathogen Detection queries are not run concurrently and may break if upstream changes.
+    DOWNLOADPD (
         pd_params
     )
 
-    // This combines the downloaded bioproject metadata with the 
-    // input samplesheet to create a single csv file
-    PDMERGEIN(
+    PDMERGEIN (
         DOWNLOADPD.out.csv,
         ch_samples,
         pd_params
     )
 
-    // This splits the AMR column into a resistogrid matrix
-    RESISTOGRID(
+    RESISTOGRID (
         PDMERGEIN.out.csv,
         pd_params
     )
 
-    PATHOFETCH(
-        RESISTOGRID.out.tsv,
+    PATHOFETCH (
+        RESISTOGRID.out.tsv
     )
 
     emit:
-    pd_csv           = DOWNLOADPD.out.csv      // path: pathogen_isolates.csv
-    input_merged_csv = PDMERGEIN.out.csv       // path: merged_input.csv
-    resistogrid_matrix = RESISTOGRID.out.tsv   // path: resistogrid_matrix.tsv
-    //pathofetch_dir   = PATHOFETCH.out.dir      // or PATHOFETCH.out.recent_dir (matches results/pathofetch/pathofetch_recent)
-
+    pd_csv             = DOWNLOADPD.out.csv               // path: pathogen_isolates.csv
+    input_merged_csv   = PDMERGEIN.out.csv                // path: merged_input.csv
+    resistogrid_matrix = RESISTOGRID.out.tsv              // path: resistogrid_matrix.tsv
+    pathofetch_manifest = PATHOFETCH.out.manifest         // path: pathofetch_recent/recent_clusters_manifest.tsv
+    snp_matrices       = PATHOFETCH.out.snp_matrices      // path: pathofetch_recent/matrices/*.snp_distance_matrix.csv
+    newick_trees       = PATHOFETCH.out.newick_trees      // path: pathofetch_recent/trees/*.newick_tree.newick
+    versions           = DOWNLOADPD.out.versions_python
+        .mix(PDMERGEIN.out.versions_python)
+        .mix(RESISTOGRID.out.versions_resistogrid)
+        .mix(PATHOFETCH.out.versions_pathofetch)
 }

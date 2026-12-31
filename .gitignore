@@ -226,3 +226,4 @@ __marimo__/
 .hooks/*
 .vscode*
 **/@eaDir/
+.nf-test*

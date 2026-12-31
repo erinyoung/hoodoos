@@ -1,0 +1,2 @@
+organism	pdg_id	cluster_id	status	matrix_csv	newick_file	tar_gz	qc_csv
+Klebsiella	PDG000000012.2623	PDS000127273.60	ok	pathofetch_recent/matrices/PDS000127273.60.snp_distance_matrix.csv	pathofetch_recent/trees/PDS000127273.60.newick_tree.newick	pathofetch_recent/tarballs/PDS000127273.60.tar.gz	pathofetch_recent/qc/PDS000127273.60.qc.csv

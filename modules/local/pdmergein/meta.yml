@@ -1,62 +1,54 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "pdmergein"
-description: write your description here
+description: Merge NCBI Pathogen Detection isolate metadata with the input sample sheet and derive collection date/recency fields.
 keywords:
-  - sort
-  - example
+  - pathogen detection
+  - merge
+  - metadata
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
-  - "pdmergein":
-      description: ""
-      homepage: ""
-      documentation: ""
-      tool_dev_url: ""
-      doi: ""
-      licence: null
-      identifier: null
-
+  - "pd_merge_in.py":
+      description: "Joins Pathogen Detection CSV records with a user sample sheet TSV/CSV."
+      licence: ["MIT"]
 input:
-  - bam:
+  - pd_file:
       type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
+      description: Pathogen Detection isolate metadata CSV
+      pattern: "*.csv"
+  - input_file:
+      type: file
+      description: Input sample sheet TSV or CSV
+      pattern: "*.{tsv,csv}"
+  - pd_params:
+      type: map
+      description: Parameter map containing biosample_column, recent_months, and max_date.
 output:
-  bam:
-    - "*.bam":
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
-  versions_pdmergein:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - pdmergein:
-          type: string
-          description: The name of the tool
-      - pdmergein --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+  - csv:
+      - "merged_input.csv":
+          type: file
+          description: Merged isolate metadata table with resolved dates and recency flags
+          pattern: "*.csv"
+  - versions_python:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - python:
+            type: string
+            description: Runtime used to execute pd_merge_in.py
+        - python3 --version | sed 's/Python //':
+            type: eval
+            description: Expression to obtain the Python version
 topics:
   versions:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - pdmergein:
+      - python:
           type: string
-          description: The name of the tool
-      - pdmergein --version:
+          description: Runtime used to execute pd_merge_in.py
+      - python3 --version | sed 's/Python //':
           type: eval
-          description: The expression to obtain the version of the tool
+          description: Expression to obtain the Python version
 authors:
   - "@erinyoung"
 maintainers:

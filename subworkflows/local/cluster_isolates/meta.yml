@@ -1,49 +1,57 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "cluster_isolates"
-## TODO nf-core: Add a description of the subworkflow and list keywords
-description: Sort SAM/BAM/CRAM file
+description: Match assemblies to Pathogen Detection clusters, recruit isolates with skani, filter clusters, and run SKA2, snp-dists, and IQ-TREE.
 keywords:
-  - sort
-  - bam
-  - sam
-  - cram
-## TODO nf-core: Add a list of the modules and/or subworkflows used in the subworkflow
+  - clustering
+  - phylogenetics
+  - snp
+  - ska2
+  - skani
+  - iqtree
 components:
-  - samtools/sort
-  - samtools/index
-## TODO nf-core: List all of the channels used as input with a description and their structure
+  - selectfastas
+  - skanirecruit
+  - filterclusters
+  - ska2build
+  - ska2align
+  - iqtree
+  - snpdists
 input:
-  - ch_bam:
+  - ch_resistogrid_tsv:
       type: file
-      description: |
-        The input channel containing the BAM/CRAM/SAM files
-        Structure: [ val(meta), path(bam) ]
-      pattern: "*.{bam/cram/sam}"
-## TODO nf-core: List all of the channels used as output with a descriptions and their structure
+      description: Sample-by-gene AMR matrix TSV
+      pattern: "*.tsv"
+  - ch_fasta_dir:
+      type: directory
+      description: Directory of isolate FASTA files
+      pattern: "*.{fasta,fa,fna}.gz"
+  - cluster_params:
+      type: map
+      description: Clustering and column parameters
 output:
-  - bam:
+  - skf:
       type: file
-      description: |
-        Channel containing BAM files
-        Structure: [ val(meta), path(bam) ]
-      pattern: "*.bam"
-  - bai:
+      description: SKA2 sketch files generated for each cluster
+      pattern: "*.skf"
+  - aln:
       type: file
-      description: |
-        Channel containing indexed BAM (BAI) files
-        Structure: [ val(meta), path(bai) ]
-      pattern: "*.bai"
-  - csi:
+      description: Alignment files produced from SKA2 sketches
+      pattern: "*.aln"
+  - distances:
       type: file
-      description: |
-        Channel containing CSI files
-        Structure: [ val(meta), path(csi) ]
-      pattern: "*.csi"
-  - versions:
+      description: Pairwise distance outputs from SKA2
+      pattern: "*.distances.tsv"
+  - phylogeny:
       type: file
-      description: |
-        File containing software versions
-        Structure: [ path(versions.yml) ]
+      description: Phylogenetic tree files inferred by IQ-TREE
+      pattern: "*.treefile"
+  - snpdists:
+      type: file
+      description: Pairwise SNP distance matrices from snp-dists
+      pattern: "*.tsv"
+  - versions.yml:
+      type: file
+      description: Software version tuples emitted by subworkflow modules
       pattern: "versions.yml"
 authors:
   - "@erinyoung"

@@ -1,0 +1,20 @@
+{
+    "amr_matrix - stub": {
+        "content": [
+            {
+                "versions_resistogrid": [
+                    [
+                        "RESISTOGRID",
+                        "resistogrid",
+                        "0.4.7.20261028.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-31T11:00:57.088826522",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}

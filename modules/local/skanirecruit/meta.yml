@@ -1,63 +1,68 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "skanirecruit"
-description: write your description here
+description: Recruit unmatched local FASTA assemblies into Pathogen Detection clusters using skani ANI bounds.
 keywords:
-  - sort
-  - example
+  - skani
+  - ani
+  - recruitment
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
-  - "skanirecruit":
-      description: "skani is a fast and robust tool for calculating ANI between metagenome
-        assembled genomes and contigs."
-      homepage: "https://github.com/bluenote-1577/skani/wiki/skani-basic-usage-guide"
+  - "skani":
+      description: "Fast, robust ANI calculation for MAGs, assemblies, and contigs."
+      homepage: "https://github.com/bluenote-1577/skani"
       documentation: "https://github.com/bluenote-1577/skani/wiki/skani-basic-usage-guide"
-      tool_dev_url: "https://github.com/bluenote-1577/skani"
-      doi: ""
       licence: ["MIT"]
-      identifier: null
-
 input:
-  - bam:
-      type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
+  - - cluster_id:
+        type: string
+        description: Cluster identifier
+    - matched_cluster_dir:
+        type: directory
+        description: Directory containing assemblies matched to the cluster
+    - unmatched_dir:
+        type: directory
+        description: Directory containing unmatched assemblies eligible for recruitment
 output:
-  bam:
-    - "*.bam":
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
-  versions_skanirecruit:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - skanirecruit:
-          type: string
-          description: The name of the tool
-      - skanirecruit --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+  - cluster_fastas_dir:
+      - "combined/${cluster_id}":
+          type: directory
+          description: Combined cluster directory containing matched and recruited FASTA files
+  - recruited_fastas:
+      - "recruited/${cluster_id}/*.fasta.gz":
+          type: file
+          description: Assemblies recruited into the cluster by skani
+          pattern: "*.fasta.gz"
+  - recruitment_tsv:
+      - "*.skani_recruitment.tsv":
+          type: file
+          description: Per-sample ANI recruitment table
+          pattern: "*.skani_recruitment.tsv"
+  - bounds_tsv:
+      - "*.cluster_ani_bounds.tsv":
+          type: file
+          description: Per-cluster ANI bounds summary
+          pattern: "*.cluster_ani_bounds.tsv"
+  - versions_skani:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - skani:
+            type: string
+            description: The name of the tool
+        - skani --version | sed 's/skani //':
+            type: eval
+            description: Expression to obtain the skani version
 topics:
   versions:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - skanirecruit:
+      - skani:
           type: string
           description: The name of the tool
-      - skanirecruit --version:
+      - skani --version | sed 's/skani //':
           type: eval
-          description: The expression to obtain the version of the tool
+          description: Expression to obtain the skani version
 authors:
   - "@erinyoung"
 maintainers:

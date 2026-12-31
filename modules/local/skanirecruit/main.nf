@@ -4,8 +4,8 @@ process SKANIRECRUIT {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/skani:0.2.2' :
-        'quay.io/biocontainers/skani:0.2.2' }"
+        'https://depot.galaxyproject.org/singularity/skani:0.4.0' :
+        'quay.io/biocontainers/skani:0.4.0' }"
 
     input:
     tuple val(cluster_id), path(matched_cluster_dir), path(unmatched_dir)
@@ -48,10 +48,11 @@ process SKANIRECRUIT {
     stub:
     def args = task.ext.args ?: ''
     """
-    echo "${args}"
-    mkdir -p "recruited/${cluster_id}"
+    echo "stub args: ${args}"
+    mkdir -p "combined/${cluster_id}" "recruited/${cluster_id}"
+    touch "combined/${cluster_id}/STUB.fasta.gz"
     touch "recruited/${cluster_id}/STUB.fasta.gz"
-    printf "sample_id\\tcluster_id\\tani\\tlower_bound\\tbound_source\\tstatus\\n" > "${cluster_id}.skani_recruitment.tsv"
-    printf "cluster_id\\tn_refs\\tmean_ani\\tstd_ani\\tlower_bound\\tbound_source\\n" > "${cluster_id}.cluster_ani_bounds.tsv"
+    cp "${moduleDir}/tests/data/PDS000127273.60.skani_recruitment.tsv" "${cluster_id}.skani_recruitment.tsv"
+    cp "${moduleDir}/tests/data/PDS000127273.60.cluster_ani_bounds.tsv" "${cluster_id}.cluster_ani_bounds.tsv"
     """
 }

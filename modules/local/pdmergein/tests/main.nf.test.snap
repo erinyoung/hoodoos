@@ -1,0 +1,20 @@
+{
+    "pd_merge - stub": {
+        "content": [
+            {
+                "versions_python": [
+                    [
+                        "PDMERGEIN",
+                        "python",
+                        "3.12.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-31T10:52:22.059431628",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}

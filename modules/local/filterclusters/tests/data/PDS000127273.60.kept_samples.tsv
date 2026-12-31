@@ -1,0 +1,6 @@
+cluster_id	sample_id	recency	status
+PDS000127273.60	GCA_028635255.3	non_recent	kept
+PDS000127273.60	GCA_037429065.1	non_recent	kept
+PDS000127273.60	GCA_040898815.2	non_recent	kept
+PDS000127273.60	GCA_062099057.1	non_recent	kept
+PDS000127273.60	GCA_062099121.1	non_recent	kept

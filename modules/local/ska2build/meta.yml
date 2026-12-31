@@ -1,62 +1,54 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "ska2build"
-description: write your description here
+description: Build a SKA2 split-k-mer sketch file (.skf) from per-cluster compressed FASTA assemblies.
 keywords:
-  - sort
-  - example
+  - ska2
+  - skf
+  - sketches
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
-  - "ska2build":
+  - "ska2":
       description: "SKA (Split Kmer Analysis) version 2."
-      homepage: "None"
-      documentation: "None"
-      tool_dev_url: "https://github.com/bacpop/ska.rust"
-      doi: ""
+      homepage: "https://github.com/bacpop/ska.rust"
+      documentation: "https://github.com/bacpop/ska.rust"
       licence: ["Apache-2.0"]
-      identifier: null
-
 input:
-  - bam:
-      type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
+  - - cluster_id:
+        type: string
+        description: Cluster identifier
+    - cluster_dir:
+        type: directory
+        description: Directory containing cluster FASTA files (.fasta.gz, .fa.gz, .fna.gz)
 output:
-  bam:
-    - "*.bam":
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
-  versions_ska2build:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - ska2build:
-          type: string
-          description: The name of the tool
-      - ska2build --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+  - skf:
+      - - cluster_id:
+            type: string
+            description: Cluster identifier
+        - "*.skf":
+            type: file
+            description: SKA2 sketch file for the cluster
+            pattern: "*.skf"
+  - versions_ska:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - ska:
+            type: string
+            description: The name of the tool
+        - ska --version | sed 's/ska //':
+            type: eval
+            description: Expression to obtain the SKA2 version
 topics:
   versions:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - ska2build:
+      - ska:
           type: string
           description: The name of the tool
-      - ska2build --version:
+      - ska --version | sed 's/ska //':
           type: eval
-          description: The expression to obtain the version of the tool
+          description: Expression to obtain the SKA2 version
 authors:
   - "@erinyoung"
 maintainers:

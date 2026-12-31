@@ -1,0 +1,16 @@
+name: hoodoos
+channels:
+  - conda-forge
+  - bioconda
+channel_priority: strict
+dependencies:
+  - conda-forge::python=3.12
+  - conda-forge::pandas
+  - conda-forge::requests
+  - bioconda::pathofetch=0.7.2
+  - bioconda::resistogrid=0.4.7.20261028.1
+  - bioconda::heatcluster=1.3.0
+  - bioconda::skani=0.4.0
+  - bioconda::ska2=0.5.1
+  - bioconda::iqtree=3.1.3
+  - bioconda::snp-dists=0.8.2

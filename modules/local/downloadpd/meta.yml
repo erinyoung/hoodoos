@@ -1,62 +1,48 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "downloadpd"
-description: write your description here
+description: Query and download NCBI Pathogen Detection isolate metadata for configured BioProjects.
 keywords:
-  - sort
-  - example
+  - pathogen detection
+  - metadata
+  - ncbi
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
-  - "downloadpd":
-      description: ""
-      homepage: ""
-      documentation: ""
-      tool_dev_url: ""
-      doi: ""
-      licence: null
-      identifier: null
-
+  - "download_pd.py":
+      description: "Fetches NCBI Pathogen Detection isolate records as CSV."
+      homepage: "https://www.ncbi.nlm.nih.gov/pathogens/"
+      documentation: "https://www.ncbi.nlm.nih.gov/pathogens/"
+      licence: ["MIT"]
 input:
-  - bam:
-      type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
+  - pd_params:
+      type: map
+      description: Parameter map containing bioproject, date bounds, and organism filters.
 output:
-  bam:
-    - "*.bam":
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
-  versions_downloadpd:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - downloadpd:
-          type: string
-          description: The name of the tool
-      - downloadpd --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+  - csv:
+      - "pathogen_isolates.csv":
+          type: file
+          description: Downloaded Pathogen Detection isolate metadata table
+          pattern: "*.csv"
+  - versions_python:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - python:
+            type: string
+            description: Runtime used to execute download_pd.py
+        - python3 --version | sed 's/Python //':
+            type: eval
+            description: Expression to obtain the Python version
 topics:
   versions:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - downloadpd:
+      - python:
           type: string
-          description: The name of the tool
-      - downloadpd --version:
+          description: Runtime used to execute download_pd.py
+      - python3 --version | sed 's/Python //':
           type: eval
-          description: The expression to obtain the version of the tool
+          description: Expression to obtain the Python version
 authors:
   - "@erinyoung"
 maintainers:
