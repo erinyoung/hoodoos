@@ -18,7 +18,7 @@ nextflow_workflow {
                 input[0] = file("${projectDir}/modules/local/resistogrid/tests/data/resistogrid_matrix.tsv", checkIfExists: true)
                 input[1] = file("${projectDir}/tests/data", checkIfExists: true)
                 input[2] = [
-                    name_column: 'Genome Accession',
+                    name_column: 'Lab Accession',
                     biosample_column: 'BioSample Accession',
                     min_size: 4,
                     max_size: 0
