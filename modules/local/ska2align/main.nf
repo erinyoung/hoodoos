@@ -4,14 +4,14 @@ process SKA2ALIGN {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/ska2:0.3.7' :
-        'quay.io/biocontainers/ska2:0.3.7' }"
+        'https://depot.galaxyproject.org/singularity/ska2:0.5.1' :
+        'quay.io/biocontainers/ska2:0.5.1' }"
 
     input:
     tuple val(cluster_id), path(skf)
 
     output:
-    tuple val(cluster_id), path("${cluster_id}.aln"),       emit: aln
+    tuple val(cluster_id), path("${cluster_id}.aln"),           emit: aln
     tuple val(cluster_id), path("${cluster_id}.distances.tsv"), emit: distances
     tuple val("${task.process}"), val('ska'), eval("ska --version | sed 's/ska //'"), topic: versions, emit: versions_ska
 
@@ -28,6 +28,6 @@ process SKA2ALIGN {
     stub:
     """
     touch "${cluster_id}.aln"
-    printf "sample1\\tsample2\\tsnps\\tไซ\\n" > "${cluster_id}.distances.tsv"
+    cp "${moduleDir}/tests/data/PDS000127273.60.distances.tsv" "${cluster_id}.distances.tsv"
     """
 }

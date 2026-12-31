@@ -1,0 +1,20 @@
+{
+    "pathogen_detection - stub": {
+        "content": [
+            {
+                "versions_python": [
+                    [
+                        "DOWNLOADPD",
+                        "python",
+                        "3.12.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-31T10:56:10.282634279",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}

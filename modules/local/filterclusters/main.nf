@@ -42,7 +42,7 @@ process FILTERCLUSTERS {
     """
     mkdir -p "filtered/${cluster_id}"
     touch "filtered/${cluster_id}/STUB.fasta.gz"
-    printf "cluster_id\\ttotal_fastas\\tkept_count\\tsubsampled_dropped\\tstatus\\treason\\n" > "${cluster_id}.cluster_size_summary.tsv"
-    printf "cluster_id\\tsample_id\\tstatus\\n" > "${cluster_id}.kept_samples.tsv"
+    cp "${moduleDir}/tests/data/PDS000127273.60.cluster_size_summary.tsv" "${cluster_id}.cluster_size_summary.tsv"
+    cp "${moduleDir}/tests/data/PDS000127273.60.kept_samples.tsv" "${cluster_id}.kept_samples.tsv"
     """
 }

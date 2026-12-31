@@ -1,0 +1,2 @@
+cluster_id	total_unique_count	kept_count	subsampled_dropped	status	reason
+PDS000127273.60	5	5	0	kept	within_size_bounds

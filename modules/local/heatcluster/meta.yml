@@ -1,51 +1,51 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "heatcluster"
-description: write your description here
+description: Visualize SNP distance matrices with hierarchical clustering.
 keywords:
-  - sort
-  - example
+  - heatmap
+  - clustering
+  - snp matrix
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - "heatcluster":
-      description: "A Python tool for visualizing SNP matrices with hierarchical clustering"
-      homepage: "None"
-      documentation: "None"
+      description: "A Python tool for visualizing SNP matrices with hierarchical clustering."
       tool_dev_url: "https://github.com/erinyoung/heatcluster"
-      doi: ""
       licence: ["GPL v3"]
-      identifier: null
-
 input:
-  - bam:
-      type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
-output:
-  bam:
-    - "*.bam":
+  - - meta:
+        type: map
+        description: Groovy map containing sample or cluster metadata (e.g. [ id: 'PDS000127273.60' ])
+    - distances_tsv:
         type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
-  versions_heatcluster:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - heatcluster:
-          type: string
-          description: The name of the tool
-      - heatcluster --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+        description: Pairwise SNP or k-mer distance table
+        pattern: "*.tsv"
+output:
+  - plots:
+      - - meta:
+            type: map
+            description: Groovy map containing sample or cluster metadata
+        - "*.png":
+            type: file
+            description: Hierarchical clustering heatmap image
+            pattern: "*.png"
+  - clusters_tsv:
+      - - meta:
+            type: map
+            description: Groovy map containing sample or cluster metadata
+        - "*_clusters.tsv":
+            type: file
+            description: Cluster assignments derived from hierarchical clustering
+            pattern: "*_clusters.tsv"
+  - versions_heatcluster:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - heatcluster:
+            type: string
+            description: The name of the tool
+        - heatcluster --version:
+            type: eval
+            description: Expression to obtain the heatcluster version
 topics:
   versions:
     - - ${task.process}:
@@ -56,7 +56,7 @@ topics:
           description: The name of the tool
       - heatcluster --version:
           type: eval
-          description: The expression to obtain the version of the tool
+          description: Expression to obtain the heatcluster version
 authors:
   - "@erinyoung"
 maintainers:

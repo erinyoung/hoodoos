@@ -4,9 +4,8 @@ process PATHOFETCH {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/YOUR-TOOL-HERE':
-        'quay.io/biocontainers/pathofetch' }"
-
+        'https://depot.galaxyproject.org/singularity/pathofetch:0.7.2--pyh106432d_0' :
+        'quay.io/biocontainers/pathofetch:0.7.2--pyh106432d_0' }"
 
     input:
     path merged_csv
@@ -17,8 +16,7 @@ process PATHOFETCH {
     path "pathofetch_recent/tarballs/*.tar.gz",                   optional: true, emit: tarballs
     path "pathofetch_recent/qc/*.qc.csv",                         optional: true, emit: qc_files
     path "pathofetch_recent/recent_clusters_manifest.tsv",                      emit: manifest
-    tuple val("${task.process}"), val('pathofetch'), eval("pathofetch --version"), topic: versions, emit: versions_pathofetch
-
+    tuple val("${task.process}"), val('pathofetch'), eval("pathofetch --version 2>&1 | sed -E 's/^[^0-9]*//'"), topic: versions, emit: versions_pathofetch
     when:
     task.ext.when == null || task.ext.when
 
@@ -29,9 +27,7 @@ process PATHOFETCH {
         --input ${merged_csv} \\
         --outdir pathofetch_recent \\
         --qc \\
-        --require-newick \\
         ${args}
-
     """
 
     stub:
@@ -39,10 +35,10 @@ process PATHOFETCH {
     """
     echo "stub args: ${args}"
     mkdir -p pathofetch_recent/matrices pathofetch_recent/trees pathofetch_recent/tarballs pathofetch_recent/qc
-    printf "organism\\tpdg_id\\tcluster_id\\tstatus\\tmatrix_csv\\tnewick_file\\ttar_gz\\tqc_csv\\n" > pathofetch_recent/recent_clusters_manifest.tsv
-    touch pathofetch_recent/matrices/STUB.snp_distance_matrix.csv
-    touch pathofetch_recent/trees/STUB.newick_tree.newick
-    touch pathofetch_recent/tarballs/STUB.tar.gz
-    touch pathofetch_recent/qc/STUB.qc.csv
+    cp "${moduleDir}/tests/data/recent_clusters_manifest.tsv" pathofetch_recent/recent_clusters_manifest.tsv
+    touch pathofetch_recent/matrices/PDS000127273.60.snp_distance_matrix.csv
+    touch pathofetch_recent/trees/PDS000127273.60.newick_tree.newick
+    touch pathofetch_recent/tarballs/PDS000127273.60.tar.gz
+    touch pathofetch_recent/qc/PDS000127273.60.qc.csv
     """
 }

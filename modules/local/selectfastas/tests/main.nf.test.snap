@@ -1,0 +1,20 @@
+{
+    "select_fastas - stub": {
+        "content": [
+            {
+                "versions_selectfastas": [
+                    [
+                        "SELECTFASTAS",
+                        "python",
+                        "3.12.16"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-31T11:01:45.947674677",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}

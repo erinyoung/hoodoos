@@ -1,52 +1,42 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "resistogrid"
-description: write your description here
+description: Pivot Pathogen Detection AMR genotypes into a sample-by-gene matrix filtered by gene substring.
 keywords:
-  - sort
-  - example
+  - amr
+  - resistogrid
+  - matrix
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - "resistogrid":
-      description: "Pivot NCBI AMRFinder and AMRFinderPlus long-format TSV outputs into
-        sample-by-gene matrices."
-      homepage: "None"
-      documentation: "None"
+      description: "Pivot NCBI AMRFinder and AMRFinderPlus long-format TSV outputs into sample-by-gene matrices."
+      homepage: "https://github.com/erinyoung/resistogrid"
+      documentation: "https://github.com/erinyoung/resistogrid"
       tool_dev_url: "https://github.com/erinyoung/resistogrid"
-      doi: ""
       licence: ["GPL v3"]
-      identifier: null
-
 input:
-  - bam:
+  - input_file:
       type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
+      description: Merged isolate metadata CSV/TSV containing an AMR genotypes column
+      pattern: "*.{csv,tsv}"
+  - pd_params:
+      type: map
+      description: Parameter map containing biosample_column and filter_amr.
 output:
-  bam:
-    - "*.bam":
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
-  versions_resistogrid:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - resistogrid:
-          type: string
-          description: The name of the tool
-      - resistogrid --version:
-          type: eval
-          description: The expression to obtain the version of the tool
+  - tsv:
+      - "resistogrid_matrix.tsv":
+          type: file
+          description: Sample-by-gene AMR presence/count matrix
+          pattern: "*.tsv"
+  - versions_resistogrid:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - resistogrid:
+            type: string
+            description: The name of the tool
+        - python3 -c "import importlib.metadata as m; print(m.version('resistogrid'))":
+            type: eval
+            description: Expression to obtain the resistogrid package version
 topics:
   versions:
     - - ${task.process}:
@@ -55,9 +45,9 @@ topics:
       - resistogrid:
           type: string
           description: The name of the tool
-      - resistogrid --version:
+      - python3 -c "import importlib.metadata as m; print(m.version('resistogrid'))":
           type: eval
-          description: The expression to obtain the version of the tool
+          description: Expression to obtain the resistogrid package version
 authors:
   - "@erinyoung"
 maintainers:

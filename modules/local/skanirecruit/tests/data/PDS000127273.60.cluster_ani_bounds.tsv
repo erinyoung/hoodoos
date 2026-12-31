@@ -1,0 +1,2 @@
+cluster_id	n_refs	mean_ani	std_ani	lower_bound	bound_source
+PDS000127273.60	5	99.9950	0.0050	99.9850	empirical_sd

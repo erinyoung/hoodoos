@@ -4,8 +4,8 @@ process RESISTOGRID {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/resistogrid:latest':
-        'quay.io/biocontainers/resistogrid:latest' }"
+        'https://depot.galaxyproject.org/singularity/resistogrid:0.4.7.20261028.1--pyhdfd78af_0' :
+        'quay.io/biocontainers/resistogrid:0.4.7.20261028.1--pyhdfd78af_0' }"
 
     input:
     path input_file
@@ -37,6 +37,6 @@ process RESISTOGRID {
     def gene_filter_arg = pd_params.filter_amr ? "--gene-filter ${pd_params.filter_amr}" : ''
     """
     echo "build_amr_matrix.py --input ${input_file} --output resistogrid_matrix.tsv --id-col '${bio_col}' ${gene_filter_arg} ${args}"
-    touch resistogrid_matrix.tsv
+    cp "${moduleDir}/tests/data/resistogrid_matrix.tsv" resistogrid_matrix.tsv
     """
 }

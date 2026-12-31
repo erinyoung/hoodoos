@@ -4,7 +4,7 @@ process SELECTFASTAS {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/python:3.12':
+        'https://depot.galaxyproject.org/singularity/python:3.12' :
         'quay.io/biocontainers/python:3.12' }"
 
     input:
@@ -41,9 +41,9 @@ process SELECTFASTAS {
 
     stub:
     """
-    mkdir -p matched/STUB_CLUSTER unmatched
-    touch matched/STUB_CLUSTER/STUB.fasta.gz
+    mkdir -p matched/PDS000127273.60 unmatched
+    touch matched/PDS000127273.60/GCA_028635255.3.fasta.gz
     touch unmatched/STUB_UNMATCHED.fasta.gz
-    printf "sample_id\\tcluster_id\\tstatus\\tfasta_path\\n" > selected_isolates.tsv
+    cp "${moduleDir}/tests/data/selected_isolates.tsv" selected_isolates.tsv
     """
 }

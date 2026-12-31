@@ -1,48 +1,61 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "selectfastas"
-description: write your description here
+description: Match merged Pathogen Detection cluster isolates to local compressed FASTA assemblies.
 keywords:
-  - sort
-  - example
+  - fasta
+  - clusters
+  - matching
   - genomics
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
-  - "selectfastas":
-      description: ""
-      homepage: ""
-      documentation: ""
-      tool_dev_url: ""
-      doi: ""
-      licence: null
-      identifier: null
-
+  - "select_cluster_fastas.py":
+      description: "Partitions local .fasta.gz assemblies into per-cluster matched directories and an unmatched pool."
+      licence: ["MIT"]
 input:
-  - bam:
+  - input_file:
       type: file
-      description: Sorted BAM/CRAM/SAM file
-      pattern: "*.{bam,cram,sam}"
-      ontologies:
-        - edam: http://edamontology.org/format_2572 # BAM
-        - edam: http://edamontology.org/format_2573 # CRAM
-        - edam: http://edamontology.org/format_3462 # SAM
+      description: AMR matrix or merged Pathogen Detection metadata table
+      pattern: "*.{tsv,csv}"
+  - fasta_dir:
+      type: directory
+      description: Directory containing local compressed FASTA assemblies
+  - cluster_params:
+      type: map
+      description: Parameter map containing name_column, biosample_column, and max_size.
 output:
-  bam:
-    - "*.bam":
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: http://edamontology.org/format_2572 # BAM
-          - edam: http://edamontology.org/format_2573 # CRAM
-          - edam: http://edamontology.org/format_3462 # SAM
+  - matched_dirs:
+      - "matched/*":
+          type: directory
+          description: Per-cluster directories containing matched FASTA assemblies
+  - unmatched_dir:
+      - "unmatched":
+          type: directory
+          description: Directory containing assemblies not matched to a target cluster
+  - selection:
+      - "selected_isolates.tsv":
+          type: file
+          description: Manifest recording matched and missing FASTA status per isolate
+          pattern: "*.tsv"
+  - versions_selectfastas:
+      - - ${task.process}:
+            type: string
+            description: The name of the process
+        - python:
+            type: string
+            description: Runtime used to execute select_cluster_fastas.py
+        - python3 --version | sed 's/Python //':
+            type: eval
+            description: Expression to obtain the Python version
+topics:
   versions:
-    - versions.yml:
-        type: file
-        description: File containing software versions
-        pattern: versions.yml
-        ontologies:
-          - edam: http://edamontology.org/format_3750 # YAML
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: Runtime used to execute select_cluster_fastas.py
+      - python3 --version | sed 's/Python //':
+          type: eval
+          description: Expression to obtain the Python version
 authors:
   - "@erinyoung"
 maintainers:
